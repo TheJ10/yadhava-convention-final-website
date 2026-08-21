@@ -1,0 +1,305 @@
+---
+import { heroMedia, venue } from "../config/venue";
+---
+
+<section class="hero" aria-label="Introduction">
+  <div class="hero-media" aria-hidden={heroMedia.type !== "image" ? "false" : "true"}>
+    {
+      heroMedia.type === "video" && (
+        <video
+          class="hero-media-el"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster={heroMedia.poster}
+        >
+          {heroMedia.sources.map((s) => (
+            <source src={s.src} type={s.type} />
+          ))}
+        </video>
+      )
+    }
+
+    {
+      heroMedia.type === "image" && (
+        <img
+          class="hero-media-el"
+          src={heroMedia.src}
+          alt={heroMedia.alt}
+          fetchpriority="high"
+        />
+      )
+    }
+
+    {
+      heroMedia.type === "sequence" && (
+        <div class="hero-sequence" data-interval={heroMedia.intervalMs}>
+          {heroMedia.images.map((img, i) => (
+            <img
+              class="hero-media-el hero-sequence-frame"
+              src={img.src}
+              alt={img.alt}
+              data-active={i === 0 ? "true" : "false"}
+              fetchpriority={i === 0 ? "high" : "low"}
+              loading={i === 0 ? "eager" : "lazy"}
+            />
+          ))}
+        </div>
+      )
+    }
+
+    <div class="hero-scrim" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero-content container-editorial">
+    <p class="eyebrow hero-eyebrow" data-reveal>Hosted in {venue.shortName}</p>
+
+    <h1 class="hero-headline" data-reveal>
+      A hall built for the <em>weight</em> of an occasion.
+    </h1>
+
+    <span class="threshold-rule hero-rule" data-reveal-rule></span>
+
+    <p class="hero-support" data-reveal>
+      {venue.name} holds weddings, receptions, and gatherings under one
+      roof — stone, teak, and daylight, arranged with intent.
+    </p>
+
+    <div class="hero-actions" data-reveal>
+      <a href={venue.enquireCta.href} class="hero-cta">
+        {venue.enquireCta.label}
+      </a>
+    </div>
+  </div>
+
+  <a href="#introduction" class="scroll-indicator" aria-label="Scroll to next section">
+    <span class="scroll-indicator-line"></span>
+    <span class="eyebrow">Scroll</span>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background-color: var(--color-basalt-950);
+  }
+
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-media-el {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+
+  .hero-sequence {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-sequence-frame {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.6s var(--ease-editorial);
+  }
+
+  .hero-sequence-frame[data-active="true"] {
+    opacity: 1;
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-basalt-950) 55%, transparent) 0%,
+      color-mix(in srgb, var(--color-basalt-950) 15%, transparent) 45%,
+      color-mix(in srgb, var(--color-basalt-950) 78%, transparent) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    padding-bottom: 5rem;
+    max-width: 46rem;
+  }
+
+  @media (min-width: 768px) {
+    .hero-content {
+      padding-bottom: 6.5rem;
+    }
+  }
+
+  .hero-eyebrow {
+    color: var(--color-brass-300);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-headline {
+    font-size: clamp(2.25rem, 6vw, 4.25rem);
+    color: var(--color-stone-50);
+    max-width: 22ch;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--color-brass-300);
+  }
+
+  .hero-rule {
+    margin-block: 1.75rem;
+    max-width: 18rem;
+  }
+
+  .hero-support {
+    color: var(--color-stone-300);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    max-width: 34ch;
+  }
+
+  .hero-actions {
+    margin-top: 2.25rem;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    color: var(--color-basalt-950);
+    background-color: var(--color-stone-50);
+    padding: 0.9rem 1.75rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .hero-cta:hover {
+    background-color: var(--color-brass-400);
+    color: var(--color-basalt-950);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 2rem;
+    z-index: 1;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--color-stone-300);
+    text-decoration: none;
+  }
+
+  @media (min-width: 1024px) {
+    .scroll-indicator {
+      display: flex;
+    }
+  }
+
+  .scroll-indicator-line {
+    width: 1px;
+    height: 2.5rem;
+    background-color: var(--color-stone-400);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .scroll-indicator-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-brass-400);
+    transform: translateY(-100%);
+    animation: scroll-line 2.4s var(--ease-editorial) infinite;
+  }
+
+  @keyframes scroll-line {
+    0% { transform: translateY(-100%); }
+    50% { transform: translateY(0); }
+    100% { transform: translateY(100%); }
+  }
+
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+    .scroll-indicator-line::after {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Orchestrated hero load-in: the one deliberate animation moment on the
+  // page. Everything else on the site favours restraint.
+  const revealHero = () => {
+    const items = document.querySelectorAll<HTMLElement>(".hero [data-reveal]");
+    const rule = document.querySelector<HTMLElement>("[data-reveal-rule]");
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReduced) {
+      rule?.setAttribute("data-revealed", "true");
+      return;
+    }
+
+    items.forEach((el, i) => {
+      el.style.transition = `opacity 0.9s var(--ease-editorial), transform 0.9s var(--ease-editorial)`;
+      el.style.transitionDelay = `${180 + i * 110}ms`;
+      requestAnimationFrame(() => {
+        el.style.opacity = "1";
+        el.style.transform = "translateY(0)";
+      });
+    });
+
+    window.setTimeout(() => {
+      rule?.setAttribute("data-revealed", "true");
+    }, 550);
+  };
+
+  revealHero();
+
+  // Image-sequence cross-fade, if that media mode is active.
+  const sequence = document.querySelector<HTMLElement>(".hero-sequence");
+  if (sequence) {
+    const interval = Number(sequence.dataset.interval ?? 6000);
+    const frames = Array.from(
+      sequence.querySelectorAll<HTMLElement>(".hero-sequence-frame")
+    );
+    let index = 0;
+    if (
+      frames.length > 1 &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      window.setInterval(() => {
+        frames[index].dataset.active = "false";
+        index = (index + 1) % frames.length;
+        frames[index].dataset.active = "true";
+      }, interval);
+    }
+  }
+</script>

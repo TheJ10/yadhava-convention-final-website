@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navigation from "../components/Navigation.astro";
+import Hero from "../components/Hero.astro";
+import Introduction from "../components/sections/Introduction.astro";
+import VenueSpaces from "../components/sections/VenueSpaces.astro";
+import Experiences from "../components/sections/Experiences.astro";
+import VenueDetails from "../components/sections/VenueDetails.astro";
+import GalleryPreview from "../components/sections/GalleryPreview.astro";
+import Testimonials from "../components/sections/Testimonials.astro";
+import LocationSection from "../components/sections/LocationSection.astro";
+import FinalCta from "../components/sections/FinalCta.astro";
+import Footer from "../components/Footer.astro";
+import { venue } from "../config/venue";
+---
+
+<BaseLayout
+  title="Home"
+  description={`${venue.name} — a convention and wedding venue. Explore the spaces, plan your occasion, and make an enquiry.`}
+>
+  <Navigation />
+  <main>
+    <Hero />
+    <Introduction />
+    <VenueSpaces />
+    <Experiences />
+    <VenueDetails />
+    <GalleryPreview />
+    <Testimonials />
+    <LocationSection />
+    <FinalCta />
+  </main>
+  <Footer />
+</BaseLayout>

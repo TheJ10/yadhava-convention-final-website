@@ -1,0 +1,238 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navigation from "../components/Navigation.astro";
+import Footer from "../components/Footer.astro";
+import PageIntro from "../components/ui/PageIntro.astro";
+import FinalCta from "../components/sections/FinalCta.astro";
+import { venue } from "../config/venue";
+---
+
+<BaseLayout
+  title="About"
+  description={`The story, architecture, and philosophy behind ${venue.name}.`}
+>
+  <Navigation />
+  <main>
+    <PageIntro
+      eyebrow="About"
+      heading="A property built around how a day actually unfolds."
+      image="/media/placeholders/gallery-07.svg"
+      alt="Placeholder architectural image of the venue facade — replace with real photography"
+    />
+
+    <section class="about-section">
+      <div class="container-editorial about-row">
+        <div class="about-copy" data-reveal-scroll data-reveal-group="about-1">
+          <p class="eyebrow">The Story</p>
+          <h2 class="about-heading">[Placeholder — venue history]</h2>
+          <span class="threshold-rule about-rule" data-revealed="true"></span>
+          <p class="about-body">
+            [Placeholder — the story of how {venue.name} came to be, who
+            built it, and when, should be written here once the client
+            provides that history. No dates, names, or milestones have
+            been invented for this draft.]
+          </p>
+        </div>
+        <div class="about-media" data-reveal-scroll data-reveal-group="about-1">
+          <img
+            src="/media/placeholders/gallery-08.svg"
+            alt="Placeholder architectural interior image — replace with real photography"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section about-section-dark">
+      <div class="container-editorial about-row about-row-reverse">
+        <div class="about-media" data-reveal-scroll data-reveal-group="about-2">
+          <img
+            src="/media/placeholders/lobby.svg"
+            alt="Placeholder image of the lobby — replace with real photography"
+            loading="lazy"
+          />
+        </div>
+        <div class="about-copy" data-reveal-scroll data-reveal-group="about-2">
+          <p class="eyebrow">Architecture</p>
+          <h2 class="about-heading">Stone, teak, and daylight.</h2>
+          <span class="threshold-rule about-rule" data-revealed="true"></span>
+          <p class="about-body">
+            The same three materials — quarried stone, teak, and brass —
+            repeat through every hall on the property, so the building
+            reads as one place rather than a collection of rented rooms.
+            [Placeholder — confirm actual materials and architect
+            credit with the client.]
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <div class="container-editorial about-row">
+        <div class="about-copy" data-reveal-scroll data-reveal-group="about-3">
+          <p class="eyebrow">Philosophy</p>
+          <h2 class="about-heading">One occasion at a time.</h2>
+          <span class="threshold-rule about-rule" data-revealed="true"></span>
+          <p class="about-body">
+            [Placeholder — a short statement of how the venue approaches
+            hosting: for example, whether one event is held at a time,
+            how staff support a family through the day, or what the
+            team considers non-negotiable. To be confirmed with the
+            client rather than invented here.]
+          </p>
+        </div>
+        <div class="about-media" data-reveal-scroll data-reveal-group="about-3">
+          <img
+            src="/media/placeholders/main-hall.svg"
+            alt="Placeholder image of the main hall — replace with real photography"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="about-facilities">
+      <div class="container-editorial">
+        <p class="eyebrow" data-reveal-scroll>Facilities</p>
+        <h2 class="about-heading" data-reveal-scroll>What's on-site.</h2>
+        <span class="threshold-rule about-rule" data-revealed="true"></span>
+        <ul class="facilities-list">
+          {
+            [
+              "Main hall",
+              "Dining hall",
+              "Stage",
+              "Lobby & entrance",
+              "Outdoor lawn",
+              "Parking",
+            ].map((item) => (
+              <li data-reveal-scroll data-reveal-group="facilities">{item}</li>
+            ))
+          }
+        </ul>
+        <p class="facilities-note">
+          Full specifications and capacities are placeholders pending
+          confirmation — see the Venue Details section on the Home page.
+        </p>
+      </div>
+    </section>
+
+    <FinalCta />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .about-section {
+    background-color: var(--color-stone-100);
+    padding-block: 5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .about-section {
+      padding-block: 7rem;
+    }
+  }
+
+  .about-section-dark {
+    background-color: var(--color-basalt-950);
+    color: var(--color-stone-100);
+  }
+
+  .about-section-dark .about-heading {
+    color: var(--color-stone-50);
+  }
+
+  .about-section-dark .about-body {
+    color: var(--color-stone-300);
+  }
+
+  .about-row {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .about-row {
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+
+    .about-row-reverse .about-media {
+      order: 1;
+    }
+
+    .about-row-reverse .about-copy {
+      order: 2;
+    }
+  }
+
+  .about-heading {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    color: var(--color-basalt-900);
+    margin-top: 0.75rem;
+  }
+
+  .about-rule {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    max-width: 8rem;
+  }
+
+  .about-body {
+    color: var(--color-basalt-700);
+    line-height: 1.7;
+    font-size: 1.0625rem;
+    max-width: 42ch;
+  }
+
+  .about-media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+  }
+
+  .about-facilities {
+    background-color: var(--color-stone-200);
+    padding-block: 5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .about-facilities {
+      padding-block: 7rem;
+    }
+  }
+
+  .facilities-list {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+
+  @media (min-width: 768px) {
+    .facilities-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .facilities-list li {
+    padding-block: 1.15rem;
+    border-top: 1px solid var(--color-stone-400);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    color: var(--color-basalt-900);
+  }
+
+  .facilities-note {
+    margin-top: 2rem;
+    font-size: 0.8125rem;
+    color: var(--color-basalt-700);
+    font-style: italic;
+    max-width: 40ch;
+  }
+</style>

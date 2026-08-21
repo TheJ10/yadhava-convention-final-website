@@ -1,0 +1,69 @@
+---
+import { testimonials } from "../../config/venue";
+---
+
+<section id="testimonials" class="testimonials">
+  <div class="container-editorial">
+    <p class="eyebrow" data-reveal-scroll>In Their Words</p>
+    <span class="threshold-rule testimonials-rule" data-revealed="true"></span>
+
+    <div class="testimonials-list">
+      {
+        testimonials.map((t) => (
+          <figure class="testimonial" data-reveal-scroll data-reveal-group="testimonials">
+            <blockquote class="testimonial-quote">“{t.quote}”</blockquote>
+            <figcaption class="testimonial-attribution">{t.attribution}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    background-color: var(--color-teak-700);
+    color: var(--color-stone-100);
+    padding-block: 5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .testimonials {
+      padding-block: 7rem;
+    }
+  }
+
+  .testimonials-rule {
+    margin-top: 1.25rem;
+    max-width: 8rem;
+  }
+
+  .testimonials-list {
+    margin-top: 3rem;
+    display: grid;
+    gap: 3rem;
+  }
+
+  @media (min-width: 1024px) {
+    .testimonials-list {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3.5rem;
+    }
+  }
+
+  .testimonial-quote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    line-height: 1.45;
+    color: var(--color-stone-50);
+  }
+
+  .testimonial-attribution {
+    margin-top: 1.25rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    color: var(--color-brass-300);
+    font-style: italic;
+  }
+</style>
